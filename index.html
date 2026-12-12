@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if (location.search.indexOf('errcheck=1') > -1) { window.__errs = []; window.addEventListener('error', function (e) { window.__errs.push(String(e.message)); }); window.addEventListener('unhandledrejection', function (e) { window.__errs.push(String(e.reason)); }); }</script>
+<title>청약 가점 &amp; 주담대 한도 계산소 | 84점 가점·스트레스 DSR 대출한도·디딤돌 — Housing Loan Lab</title>
+<meta name="description" content="주택청약 가점(무주택기간 32점·부양가족 35점·청약통장 17점, 84점 만점)을 만 나이와 혼인신고일 기준으로 계산하고, 스트레스 DSR(수도권 3.0%·지방 0.75%)을 반영한 주담대 한도와 디딤돌·보금자리론 한도를 한 화면에서 비교합니다. 회원가입·광고 없이 무료, 입력값은 서버로 전송되지 않습니다.">
+<link rel="canonical" href="https://ydnhayla.github.io/housing-loan-lab/">
+<meta name="theme-color" content="#a83f2c">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="청약 가점 &amp; 주담대 한도 계산소">
+<meta property="og:title" content="내 청약 가점 몇 점일까 — 84점 가점·주담대 한도 3분 계산">
+<meta property="og:description" content="무주택기간·부양가족·청약통장으로 가점을 계산하고, 같은 소득으로 수도권과 지방에서 얼마까지 빌릴 수 있는지 비교합니다.">
+<meta property="og:url" content="https://ydnhayla.github.io/housing-loan-lab/">
+<meta property="og:image" content="https://ydnhayla.github.io/housing-loan-lab/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ydnhayla.github.io/housing-loan-lab/#app",
+      "name": "청약 가점 & 주담대 한도 계산소",
+      "alternateName": "Housing Loan Lab",
+      "url": "https://ydnhayla.github.io/housing-loan-lab/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko",
+      "description": "주택청약 가점 84점을 만 나이·혼인신고일 기준으로 계산하고, 스트레스 DSR을 반영한 주담대 한도와 디딤돌·보금자리론 한도를 비교하는 무료 도구.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": ["청약 가점 84점 계산", "스트레스 DSR 주담대 한도", "LTV·DTI·총액 상한 반영", "디딤돌·보금자리론 비교", "결과 카드 PNG 저장"]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ydnhayla.github.io/housing-loan-lab/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "청약 가점 84점은 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "무주택기간 32점, 부양가족수 35점, 청약통장 가입기간 17점을 더합니다. 무주택기간은 만 30세가 되는 날(그 전에 혼인했다면 혼인신고일)부터 1년마다 2점, 부양가족은 1명마다 5점(6명 이상 35점), 통장은 6개월 미만 1점부터 15년 이상 17점입니다. 배우자 통장은 가입기간의 50%를 최대 3점까지 더합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "스트레스 DSR이 대출 한도를 얼마나 줄이나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 12월 기준 수도권·규제지역 변동형 주담대는 심사금리에 3.0%p, 지방 비규제지역은 0.75%p를 더합니다. 실제 이자는 그대로이고 한도 계산에만 쓰입니다. 연소득 6,000만원·금리 4.9%·30년이면 스트레스 금리 없이 약 3억 7,684만원이던 한도가 수도권 변동형에서는 약 2억 7,517만원으로 줄어듭니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "디딤돌·보금자리론에도 스트레스 DSR이 적용되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "정책자금인 디딤돌대출과 보금자리론은 스트레스 DSR을 적용하지 않고 LTV와 DTI로 심사합니다. 대신 소득·주택가격·면적 요건과 상품별 한도 상한이 있어, 요건을 하나라도 넘으면 이용할 수 없습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "수도권 비규제지역도 스트레스 금리 3.0%인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 스트레스 금리의 수도권 기준은 서울·경기·인천 전체에 적용됩니다. 인천처럼 규제지역이 아닌 곳도 3.0%p가 붙고, LTV 70%와 총액 상한(15억 이하 6억)은 그대로 적용됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 정보는 어디에 저장되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 브라우저의 저장 공간(localStorage)에만 저장되고 서버로 전송되지 않습니다. 광고·추적 스크립트도 넣지 않았습니다. 초기화 버튼으로 언제든 지울 수 있습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calc">계산기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true">84</span><span>청약 가점 &amp; 주담대 한도 계산소</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#calc" aria-current="page">계산기</a>
+      <a href="guide.html">계산 기준</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero">
+    <p class="eyebrow"><span class="diamond" aria-hidden="true"></span>HOUSING LOAN LAB</p>
+    <h1>내 청약 가점, <span class="accent">몇 점</span>일까<br>그 집, <span class="accent">얼마까지</span> 빌릴 수 있을까</h1>
+    <p class="lead">무주택기간·부양가족·청약통장으로 <b>84점 만점 가점</b>을 계산하고, 같은 소득이라도 <b>수도권과 지방</b>에서 주담대 한도가 얼마나 달라지는지 스트레스 DSR로 비교합니다. 디딤돌·보금자리론까지 한 화면에서.</p>
+    <div class="chips">
+      <span class="chip"><b>3</b> 가지 계산기</span>
+      <span class="chip"><b>84</b>점 만점 가점표</span>
+      <span class="chip"><b>0</b> 원 · 회원가입 없음</span>
+      <span class="chip"><b>0</b> 건 서버 전송</span>
+      <span class="chip">2026년 12월 기준</span>
+    </div>
+    <p class="disclaimer"><strong>참고용 시뮬레이션입니다.</strong> 청약 가점은 공고일 기준 세대·주택 보유·등본 상태에 따라 달라지고, 대출 한도는 금융기관의 자체 심사·가산금리·신용도에 따라 달라집니다. 이 도구는 청약·대출·법률 자문이 아니며, 신청 전에 청약홈·은행·주택도시기금·주택금융공사에서 확인하세요.</p>
+  </section>
+
+  <section class="wrap calc" id="calc">
+    <div class="tabs" role="tablist" aria-label="계산기 선택">
+      <button class="tab is-on" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" data-tab="1">
+        <span class="tab__no">①</span><span class="tab__name">청약 가점</span><span class="tab__sub">84점 만점</span>
+      </button>
+      <button class="tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" data-tab="2" tabindex="-1">
+        <span class="tab__no">②</span><span class="tab__name">주담대 한도</span><span class="tab__sub">스트레스 DSR</span>
+      </button>
+      <button class="tab" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" data-tab="3" tabindex="-1">
+        <span class="tab__no">③</span><span class="tab__name">정책자금</span><span class="tab__sub">디딤돌·보금자리</span>
+      </button>
+    </div>
+
+    <!-- ================= ① 청약 가점 ================= -->
+    <section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+      <div class="calc-grid">
+        <form class="card" id="form-1" novalidate>
+          <h2>가점 항목을 넣어 주세요</h2>
+          <p class="hint">입주자모집공고일을 기준으로 계산합니다. 생년월일·혼인신고일을 넣으면 만 30세 기준 무주택기간을 정확히 셉니다.</p>
+
+          <h3><span class="step-no">1</span>기준일과 나이</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="f1-asof">입주자모집공고일</label>
+              <input type="date" id="f1-asof">
+              <span class="sub">비우면 오늘 날짜로 계산합니다.</span>
+            </div>
+            <div class="field">
+              <label for="f1-birth">생년월일</label>
+              <input type="date" id="f1-birth">
+              <span class="sub">만 30세가 되는 날부터 무주택기간을 셉니다.</span>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f1-married">혼인 상태</label>
+              <select id="f1-married">
+                <option value="no">미혼</option>
+                <option value="yes">기혼 (혼인신고일 입력)</option>
+              </select>
+            </div>
+            <div class="field" id="wrap-marriage" hidden>
+              <label for="f1-marriage">혼인신고일</label>
+              <input type="date" id="f1-marriage">
+              <span class="sub">만 30세 전에 혼인했다면 이 날부터 셉니다.</span>
+            </div>
+          </div>
+
+          <h3><span class="step-no">2</span>주택 보유와 부양가족</h3>
+          <div class="field">
+            <label class="check" for="f1-owned">
+              <input type="checkbox" id="f1-owned">
+              <span><b>주택(분양권 포함)을 보유한 적이 있음</b><br>처분 뒤 다시 무주택자가 된 날부터 무주택기간을 셉니다.</span>
+            </label>
+          </div>
+          <div class="field" id="wrap-dispose" hidden>
+            <label for="f1-dispose">주택 처분일 <span class="tag">무주택이 된 날</span></label>
+            <input type="date" id="f1-dispose">
+          </div>
+          <div class="field">
+            <label for="f1-dependents">부양가족 수 <span class="tag">본인 제외</span></label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="f1-dependents" inputmode="numeric" placeholder="예: 2" maxlength="2"><span class="unit">명</span></div>
+            <span class="sub">같은 등본의 배우자·미혼 자녀·3년 이상 함께 산 직계존속. 6명 이상은 모두 35점입니다.</span>
+          </div>
+
+          <h3><span class="step-no">3</span>청약통장</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="f1-account">본인 통장 가입일</label>
+              <input type="date" id="f1-account">
+              <span class="sub">모르면 아래에 가입기간(개월)을 직접 넣으세요.</span>
+            </div>
+            <div class="field">
+              <label for="f1-accmon">가입기간 <span class="tag">직접 입력</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f1-accmon" inputmode="numeric" placeholder="예: 84" maxlength="3"><span class="unit">개월</span></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f1-spouse">배우자 통장 가입기간 <span class="tag">50%만 인정·최대 3점</span></label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="f1-spouse" inputmode="numeric" placeholder="예: 48" maxlength="3"><span class="unit">개월</span></div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-ghost" type="button" id="demo-1">예시로 채우기</button>
+            <button class="btn btn-ghost" type="button" id="reset-1">초기화</button>
+            <button class="btn btn-ghost" type="button" id="print-1">인쇄·PDF</button>
+          </div>
+        </form>
+
+        <div class="stack">
+          <div class="card result" id="r1" aria-live="polite">
+            <div class="res-head"><p class="res-label">청약 가점 (84점 만점)</p><span class="res-tag" id="r1-tag">대기 중</span></div>
+            <p class="res-big" id="r1-big" style="font-size:26px;color:var(--ink-2)">생년월일이나 통장 가입일을 넣어 주세요</p>
+            <p class="res-sub" id="r1-sub"></p>
+            <div class="score-bars" id="r1-bars"></div>
+            <div class="kv" id="r1-kv"></div>
+            <ul class="advice" id="r1-notes"></ul>
+            <details class="bd" id="r1-detail-wrap" hidden>
+              <summary>배점표로 확인하기</summary>
+              <div class="table-wrap">
+                <table class="tbl" id="r1-detail"><tbody></tbody></table>
+              </div>
+            </details>
+            <div class="card-actions" id="r1-actions" hidden>
+              <button class="btn btn-ghost btn-sm" type="button" id="copy-1">결과 복사</button>
+              <button class="btn btn-primary btn-sm" type="button" id="card-1">요약 카드 PNG</button>
+            </div>
+            <canvas id="canvas-1" width="1080" height="1350" aria-hidden="true" style="display:none"></canvas>
+          </div>
+          <p class="fineprint">가점제는 민영주택 1순위 경쟁 시 일부 물량에 적용됩니다. 공고일 현재 세대에 주택이 있거나 최근 2년 내 가점제 당첨자가 있으면 가점제 대상에서 빠집니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ② 주담대 한도 ================= -->
+    <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden>
+      <div class="calc-grid">
+        <form class="card" id="form-2" novalidate>
+          <h2>소득과 집값을 넣어 주세요</h2>
+          <p class="hint">DSR 40%와 스트레스 금리를 적용해 소득으로 빌릴 수 있는 한도를 먼저 구하고, LTV·총액 상한 중 가장 낮은 값을 최종 한도로 보여 줍니다.</p>
+
+          <h3><span class="step-no">1</span>소득과 기존 대출</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="f2-income">연소득 <span class="tag">세전</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f2-income" inputmode="numeric" placeholder="예: 60,000,000"><span class="unit">원</span></div>
+              <span class="sub">부부합산으로 심사하면 합산 소득을 넣으세요.</span>
+            </div>
+            <div class="field">
+              <label for="f2-other">기존 대출 연간 원리금</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f2-other" inputmode="numeric" placeholder="예: 0"><span class="unit">원</span></div>
+              <span class="sub">신용대출·카드론·자동차 할부의 1년 상환액</span>
+            </div>
+          </div>
+
+          <h3><span class="step-no">2</span>집과 지역</h3>
+          <div class="field">
+            <label for="f2-price">주택가격 <span class="tag">매매가·시세</span></label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="f2-price" inputmode="numeric" placeholder="예: 600,000,000"><span class="unit">원</span></div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f2-region">지역</label>
+              <select id="f2-region">
+                <option value="capitalReg">수도권 · 규제지역</option>
+                <option value="capital">수도권 · 비규제지역</option>
+                <option value="local">지방 · 비규제지역</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f2-dsr">DSR 상한</label>
+              <select id="f2-dsr">
+                <option value="bank">은행권 40%</option>
+                <option value="nonbank">2금융권 50%</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label class="check" for="f2-first">
+              <input type="checkbox" id="f2-first">
+              <span><b>생애최초 주택구입자</b> — LTV 80%(수도권·규제지역은 70%)</span>
+            </label>
+          </div>
+
+          <h3><span class="step-no">3</span>대출 조건</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="f2-type">금리 유형</label>
+              <select id="f2-type"></select>
+              <span class="sub" id="f2-stress-note">스트레스 금리는 유형에 따라 달라집니다.</span>
+            </div>
+            <div class="field">
+              <label for="f2-rate">대출금리 <span class="tag">연</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f2-rate" inputmode="decimal" placeholder="예: 4.9" maxlength="5"><span class="unit">%</span></div>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f2-years">만기</label>
+              <select id="f2-years">
+                <option value="10">10년</option>
+                <option value="15">15년</option>
+                <option value="20">20년</option>
+                <option value="30" selected>30년</option>
+                <option value="40">40년</option>
+              </select>
+              <span class="sub" id="f2-years-note">수도권·규제지역 구입목적은 30년 이내</span>
+            </div>
+            <div class="field">
+              <label for="f2-ltv">LTV <span class="tag">자동</span></label>
+              <div class="unit-row"><input type="text" id="f2-ltv" readonly tabindex="-1" value=""><span class="unit">%</span></div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-ghost" type="button" id="demo-2">예시로 채우기</button>
+            <button class="btn btn-ghost" type="button" id="reset-2">초기화</button>
+            <button class="btn btn-ghost" type="button" id="print-2">인쇄·PDF</button>
+          </div>
+        </form>
+
+        <div class="stack">
+          <div class="card result" id="r2" aria-live="polite">
+            <div class="res-head"><p class="res-label">주담대 한도 (스트레스 DSR)</p><span class="res-tag" id="r2-tag">대기 중</span></div>
+            <p class="res-big" id="r2-big" style="font-size:26px;color:var(--ink-2)">연소득과 집값을 넣으면 계산됩니다</p>
+            <p class="res-sub" id="r2-sub"></p>
+            <div class="chart" id="r2-chart" hidden></div>
+            <div class="kv" id="r2-kv"></div>
+            <ul class="advice" id="r2-notes"></ul>
+            <details class="bd" id="r2-detail-wrap" hidden>
+              <summary>계산 과정 펼치기</summary>
+              <div class="table-wrap">
+                <table class="tbl" id="r2-detail"><tbody></tbody></table>
+              </div>
+            </details>
+            <div class="card-actions" id="r2-actions" hidden>
+              <button class="btn btn-ghost btn-sm" type="button" id="copy-2">결과 복사</button>
+              <button class="btn btn-primary btn-sm" type="button" id="card-2">요약 카드 PNG</button>
+            </div>
+            <canvas id="canvas-2" width="1080" height="1350" aria-hidden="true" style="display:none"></canvas>
+          </div>
+          <p class="fineprint">스트레스 금리는 한도 심사에만 쓰는 가상 금리입니다. 실제 월 상환액은 실제 대출금리로 계산했습니다. 취득세·이사비·중도금은 포함하지 않았습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ③ 정책자금 ================= -->
+    <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0" hidden>
+      <div class="calc-grid">
+        <form class="card" id="form-3" novalidate>
+          <h2>정책자금 요건을 확인하세요</h2>
+          <p class="hint">디딤돌대출과 보금자리론은 스트레스 DSR을 적용하지 않고 LTV·DTI로 심사합니다. 소득·집값·면적 요건을 함께 봅니다.</p>
+
+          <h3><span class="step-no">1</span>가구와 소득</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="f3-household">가구 유형</label>
+              <select id="f3-household"></select>
+            </div>
+            <div class="field">
+              <label for="f3-children">자녀 수 <span class="tag">만 19세 미만</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f3-children" inputmode="numeric" placeholder="예: 1" maxlength="2"><span class="unit">명</span></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f3-income">부부합산 연소득</label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="f3-income" inputmode="numeric" placeholder="예: 60,000,000"><span class="unit">원</span></div>
+          </div>
+
+          <h3><span class="step-no">2</span>집</h3>
+          <div class="field">
+            <label for="f3-price">주택가격 <span class="tag">평가액·매매가</span></label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="f3-price" inputmode="numeric" placeholder="예: 500,000,000"><span class="unit">원</span></div>
+          </div>
+          <div class="row3">
+            <div class="field">
+              <label for="f3-area">전용면적</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f3-area" inputmode="decimal" placeholder="예: 84" maxlength="5"><span class="unit">㎡</span></div>
+            </div>
+            <div class="field">
+              <label for="f3-region">지역</label>
+              <select id="f3-region">
+                <option value="capital">수도권</option>
+                <option value="local">지방</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f3-years">기간</label>
+              <select id="f3-years">
+                <option value="10">10년</option>
+                <option value="15">15년</option>
+                <option value="20">20년</option>
+                <option value="30" selected>30년</option>
+                <option value="40">40년</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label class="check" for="f3-regulated">
+              <input type="checkbox" id="f3-regulated">
+              <span><b>규제지역(조정대상지역·투기과열지구) 담보</b> — 보금자리론 LTV·DTI 10%p 차감, 금리 0.2%p 가산</span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-ghost" type="button" id="demo-3">예시로 채우기</button>
+            <button class="btn btn-ghost" type="button" id="reset-3">초기화</button>
+            <button class="btn btn-ghost" type="button" id="print-3">인쇄·PDF</button>
+          </div>
+        </form>
+
+        <div class="stack">
+          <div class="card result" id="r3" aria-live="polite">
+            <div class="res-head"><p class="res-label">정책자금 간이 한도</p><span class="res-tag" id="r3-tag">대기 중</span></div>
+            <p class="res-big" id="r3-big" style="font-size:26px;color:var(--ink-2)">소득과 집값을 넣으면 비교합니다</p>
+            <p class="res-sub" id="r3-sub"></p>
+            <div class="kv" id="r3-kv"></div>
+            <div class="table-wrap" id="r3-table-wrap" hidden>
+              <table class="tbl" id="r3-table"><thead></thead><tbody></tbody></table>
+            </div>
+            <ul class="advice" id="r3-notes"></ul>
+            <div class="card-actions" id="r3-actions" hidden>
+              <button class="btn btn-ghost btn-sm" type="button" id="copy-3">결과 복사</button>
+              <button class="btn btn-primary btn-sm" type="button" id="card-3">요약 카드 PNG</button>
+            </div>
+            <canvas id="canvas-3" width="1080" height="1350" aria-hidden="true" style="display:none"></canvas>
+          </div>
+          <p class="fineprint">디딤돌·보금자리론은 요건 충족 시에도 은행 심사·신용도·기존 대출에 따라 한도가 줄 수 있습니다. 금리는 2026년 12월 공시 기준입니다.</p>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="wrap section" id="structure">
+    <h2 class="sect-title">가점 84점은 어디서 나오나</h2>
+    <div class="flow">
+      <div class="flow-step"><span>1</span><b>무주택기간 32점</b><p>만 30세(그 전 혼인 시 혼인신고일)부터 1년마다 2점</p></div>
+      <div class="flow-step"><span>2</span><b>부양가족 35점</b><p>0명 5점, 1명마다 5점, 6명 이상 35점</p></div>
+      <div class="flow-step"><span>3</span><b>청약통장 17점</b><p>6개월 미만 1점부터 15년 이상 17점</p></div>
+      <div class="flow-step"><span>4</span><b>합계 84점</b><p>세 항목을 더한 점수로 1순위 경쟁</p></div>
+      <div class="flow-step"><span>5</span><b>대출 한도</b><p>당첨 뒤에는 DSR·LTV·총액 상한이 결정</p></div>
+    </div>
+    <p class="lead" style="margin-top:18px"><a href="guide.html">가점표·스트레스 금리표·정책자금 요건 전체 보기 →</a></p>
+  </section>
+
+  <section class="wrap section" id="faq">
+    <h2 class="sect-title">자주 묻는 질문</h2>
+    <div class="faq">
+    <details class="qa"><summary>청약 가점 84점은 어떻게 계산하나요?</summary><div class="a"><p>무주택기간 32점, 부양가족수 35점, 청약통장 가입기간 17점을 더합니다. 무주택기간은 만 30세가 되는 날(그 전에 혼인했다면 혼인신고일)부터 1년마다 2점, 부양가족은 1명마다 5점, 통장은 6개월 미만 1점부터 15년 이상 17점입니다.</p></div></details>
+    <details class="qa"><summary>배우자 통장 점수도 더할 수 있나요?</summary><div class="a"><p>배우자가 주택청약종합저축에 가입해 있으면 배우자 가입기간의 50%에 해당하는 기간을 같은 표로 계산해 최대 3점까지 더할 수 있습니다. 본인과 합산해 17점을 넘으면 17점입니다. 노부모부양 특별공급에는 더하지 않습니다.</p></div></details>
+    <details class="qa"><summary>스트레스 DSR은 대출 한도를 얼마나 줄이나요?</summary><div class="a"><p>2026년 12월 기준 수도권·규제지역 변동형은 3.0%p, 지방 비규제지역은 0.75%p를 심사금리에 더합니다. 연소득 6,000만원·금리 4.9%·30년이면 스트레스 없이 약 3억 7,684만원이던 한도가 수도권 변동형에서 약 2억 7,517만원으로 줄어듭니다. 실제 이자는 그대로입니다.</p></div></details>
+    <details class="qa"><summary>디딤돌·보금자리론에도 스트레스 DSR이 적용되나요?</summary><div class="a"><p>정책자금은 스트레스 DSR을 적용하지 않고 LTV·DTI로 심사합니다. 대신 소득·주택가격·면적 요건과 상품별 한도 상한이 있어 하나라도 넘으면 이용할 수 없습니다.</p></div></details>
+    <details class="qa"><summary>수도권 비규제지역도 스트레스 금리 3.0%인가요?</summary><div class="a"><p>네. 수도권 기준은 서울·경기·인천 전체에 적용됩니다. 다만 LTV는 40%가 아니라 70%이고, 총액 상한(15억 이하 6억)은 그대로 적용됩니다.</p></div></details>
+    <details class="qa"><summary>입력한 정보는 어디에 저장되나요?</summary><div class="a"><p>이 브라우저의 저장 공간에만 저장되고 서버로 전송되지 않습니다. 광고·추적 스크립트도 넣지 않았습니다. 초기화 버튼으로 언제든 지울 수 있습니다.</p></div></details>
+    </div>
+  </section>
+
+  <section class="rv-verse" aria-labelledby="verse-title">
+    <div class="rv-verse__card">
+      <p class="rv-verse__eyebrow"><i aria-hidden="true"></i>리차드 실무 &amp; K-헤리티지 유니버스</p>
+      <h2 class="rv-verse__title" id="verse-title">함께 쓰는 무료 도구 12종</h2>
+      <p class="rv-verse__desc">회사에서 바로 쓰는 무료 도구 12종을 직접 만들었습니다. 서버로 보내는 값 없이 브라우저 안에서만 동작하고, 광고·추적 스크립트를 넣지 않았습니다.</p>
+      <ul class="rv-verse__grid">
+        <li><a href="https://ydnhayla.github.io/paycheck-lab/" rel="noopener noreferrer" target="_blank"><strong><span>월급계산소</span></strong><span>실수령액·퇴직금·연차 계산</span></a></li>
+        <li><a href="https://ydnhayla.github.io/cancel-guide/" rel="noopener noreferrer" target="_blank"><strong><span>해지바로</span></strong><span>구독 15종 공식 해지 링크</span></a></li>
+        <li><a href="https://ydnhayla.github.io/polite-no/" rel="noopener noreferrer" target="_blank"><strong><span>거절의 품격</span></strong><span>상황별 정중한 거절 멘트</span></a></li>
+        <li><a href="https://ydnhayla.github.io/pw-studio/" rel="noopener noreferrer" target="_blank"><strong><span>비밀번호 스튜디오</span></strong><span>사이트 규칙에 맞는 비밀번호</span></a></li>
+        <li><a href="https://ydnhayla.github.io/naming-rule/" rel="noopener noreferrer" target="_blank"><strong><span>파일명 규칙소</span></strong><span>팀 표준 파일명·폴더 규칙</span></a></li>
+        <li><a href="https://ydnhayla.github.io/dday-keeper/" rel="noopener noreferrer" target="_blank"><strong><span>만료일 지킴이</span></strong><span>기프티콘·쿠폰 D-Day 관리</span></a></li>
+        <li><a href="https://ydnhayla.github.io/exit-benefit-lab/" rel="noopener noreferrer" target="_blank"><strong><span>퇴직·실업급여 계산소</span></strong><span>퇴직금·실업급여·연차수당</span></a></li>
+        <li><a href="https://ydnhayla.github.io/year-end-tax-lab/" rel="noopener noreferrer" target="_blank"><strong><span>연말정산 미리계산소</span></strong><span>환급액·공제 한도·12월 절세</span></a></li>
+        <li><a href="https://ydnhayla.github.io/sub-audit-lab/" rel="noopener noreferrer" target="_blank"><strong><span>고정비·구독 누수 진단소</span></strong><span>새는 구독료 진단·해지 절약</span></a></li>
+        <li><a href="https://ydnhayla.github.io/loan-jeonse-lab/" rel="noopener noreferrer" target="_blank"><strong><span>전월세·대출 갈아타기 계산소</span></strong><span>전세 vs 월세·갈아타기 손익</span></a></li>
+        <li><a href="https://ydnhayla.github.io/freelance-tax-lab/" rel="noopener noreferrer" target="_blank"><strong><span>N잡·프리랜서 종소세 계산소</span></strong><span>3.3% 환급·부업 합산·건보료</span></a></li>
+        <li><a href="https://ydnhayla.github.io/housing-loan-lab/" rel="noopener noreferrer" target="_blank"><strong><span>청약 가점 &amp; 주담대 한도 계산소</span><em class="rv-verse__now">여기</em></strong><span>84점 가점·스트레스 DSR 한도</span></a></li>
+      </ul>
+      <p class="rv-verse__more"><a href="https://richard-automation.blogspot.com/" rel="noopener noreferrer" target="_blank">리차드의 업무 자동화 실전 노트</a> · <a href="https://ydnhayla.gumroad.com/" rel="noopener noreferrer" target="_blank">Gumroad 자료실</a> · <a href="https://ydnhayla.itch.io/" rel="noopener noreferrer" target="_blank">itch.io 게임·에셋</a></p>
+      <p class="rv-verse__note">모든 도구는 무료이며 회원가입이 없습니다. 입력값은 브라우저에서만 계산되고 어디에도 저장·전송되지 않습니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div>
+      <p class="footer-note"><strong>청약 가점 &amp; 주담대 한도 계산소</strong> · 2026년 12월 기준의 참고용 시뮬레이션입니다. 청약·대출·법률 자문이 아니며 실제 심사 결과와 다를 수 있습니다.</p>
+      <p class="footer-note">근거: 「주택공급에 관한 규칙」 [별표 1](개정 2026.11.24.), 금융위원회 스트레스 DSR 3단계 시행방안·10.15 대책, 은행연합회 스트레스금리 공시(2026.6.30.), 주택도시기금 디딤돌대출·한국주택금융공사 보금자리론 안내.</p>
+    </div>
+    <nav class="footer-links" aria-label="바닥글 메뉴">
+      <a href="guide.html">계산 기준</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+      <a href="https://richard-automation.blogspot.com/" rel="noopener" target="_blank">블로그</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/calc.js?v=1"></script>
+<script src="assets/js/app.js?v=1"></script>
+</body>
+</html>

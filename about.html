@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소개 — 청약 가점 &amp; 주담대 한도 계산소</title>
+<meta name="description" content="청약 가점 84점과 스트레스 DSR 주담대 한도, 디딤돌·보금자리론을 한 화면에서 비교하는 무료 계산기입니다. 광고·추적·서버 전송 없이 브라우저에서만 계산합니다.">
+<link rel="canonical" href="https://ydnhayla.github.io/housing-loan-lab/about.html">
+<meta name="theme-color" content="#a83f2c">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true">84</span><span>청약 가점 &amp; 주담대 한도 계산소</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html#calc">계산기</a><a href="guide.html">계산 기준</a><a href="index.html#faq">자주 묻는 질문</a><a href="about.html" aria-current="page">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap section" style="max-width:820px">
+  <p class="eyebrow"><span class="diamond" aria-hidden="true"></span>ABOUT</p>
+  <h1 style="margin:0 0 12px;font-size:clamp(26px,4.6vw,36px);letter-spacing:-.03em;line-height:1.25">왜 이 계산기를 만들었나</h1>
+  <p class="lead">청약은 점수 싸움이고, 대출은 한도 싸움입니다. 그런데 두 계산은 늘 따로 흩어져 있습니다. 청약홈에서 가점을 보고, 은행 사이트에서 한도를 보고, 다시 정책자금 요건을 찾아 헤매는 대신 <b>한 화면에서 세 가지를 이어서</b> 보여 주는 도구를 만들었습니다.</p>
+
+  <section class="card" style="margin-top:20px">
+    <h2>이 도구가 하는 일</h2>
+    <ul class="steps" style="counter-reset:s">
+      <li><b>청약 가점 84점</b> — 생년월일과 혼인신고일로 만 30세 기준 무주택기간을 계산하고, 부양가족·청약통장(배우자 50% 포함)까지 더합니다.</li>
+      <li><b>주담대 한도</b> — 스트레스 DSR(수도권 3.0%p·지방 0.75%p)을 반영한 DSR 한도와 LTV·총액 상한을 비교해 최종 한도를 보여 줍니다.</li>
+      <li><b>정책자금</b> — 디딤돌대출·보금자리론의 요건 충족 여부와 한도·금리·월 상환액을 나란히 비교합니다.</li>
+      <li><b>결과 카드 저장</b> — 계산 결과를 1080×1350 PNG로 저장해 가족·중개사와 공유할 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h2>지키는 원칙</h2>
+    <ul class="steps" style="counter-reset:s">
+      <li><b>입력값은 브라우저 밖으로 나가지 않습니다.</b> 서버 전송·회원가입·쿠키가 없고, 값은 이 브라우저의 저장 공간에만 남습니다.</li>
+      <li><b>광고·추적 스크립트를 넣지 않았습니다.</b> 외부 도메인 요청이 0건입니다.</li>
+      <li><b>출처를 밝힙니다.</b> 가점은 「주택공급에 관한 규칙」 [별표 1], 스트레스 금리는 은행연합회 공시와 금융위 발표, 정책자금은 주택도시기금·주택금융공사 안내를 따랐습니다.</li>
+      <li><b>한계를 숨기지 않습니다.</b> 반영하지 못한 조건과 가정은 <a href="guide.html">계산 기준</a>에 그대로 적었습니다.</li>
+      <li><b>무료입니다.</b> 서버 비용이 들지 않는 정적 페이지로 만들어 유지비를 0원으로 두었습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h2>누가 만들었나</h2>
+    <p>리차드(이용동)가 업무 자동화와 생활 계산 도구를 직접 만들고, 그 과정을 <a href="https://richard-automation.blogspot.com/" rel="noopener" target="_blank">「리차드의 업무 자동화 실전 노트」</a>에 기록하고 있습니다. 이 계산소는 그 열두 번째 도구입니다.</p>
+    <p>같은 원칙으로 만든 도구: 월급계산소, 해지바로, 거절의 품격, 비밀번호 스튜디오, 파일명 규칙소, 만료일 지킴이, 퇴직·실업급여 계산소, 연말정산 미리계산소, 고정비·구독 누수 진단소, 전월세·대출 갈아타기 계산소, N잡·프리랜서 종소세 계산소.</p>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h2>틀린 값이 보이면</h2>
+    <p>가점표와 스트레스 금리는 해마다, 때로는 반기마다 바뀝니다. 계산이 이상하면 <a href="guide.html">계산 기준</a>의 표와 대조해 보시고, 그래도 맞지 않으면 블로그 글에 알려 주세요. 확인해 고치겠습니다. 마지막 확인일은 2026년 12월 12일입니다.</p>
+    <p><a class="backlink" href="index.html#calc">← 계산기로 돌아가기</a></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <p class="footer-note">참고용 시뮬레이션이며 청약·대출·법률 자문이 아닙니다. 실제 결과는 공고문과 금융기관 심사로 확인하세요.</p>
+    <nav class="footer-links" aria-label="바닥글 메뉴"><a href="guide.html">계산 기준</a><a href="privacy.html">개인정보</a></nav>
+  </div>
+</footer>
+</body>
+</html>

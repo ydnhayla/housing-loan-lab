@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계산 기준 — 청약 가점 &amp; 주담대 한도 계산소</title>
+<meta name="description" content="청약 가점표(무주택기간·부양가족·청약통장), 스트레스 DSR 금리표, LTV·DTI·총액 상한, 디딤돌·보금자리론 요건과 계산식을 출처와 함께 정리했습니다.">
+<link rel="canonical" href="https://ydnhayla.github.io/housing-loan-lab/guide.html">
+<meta name="theme-color" content="#a83f2c">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true">84</span><span>청약 가점 &amp; 주담대 한도 계산소</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html#calc">계산기</a><a href="guide.html" aria-current="page">계산 기준</a><a href="index.html#faq">자주 묻는 질문</a><a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap section" style="max-width:900px">
+  <p class="eyebrow"><span class="diamond" aria-hidden="true"></span>METHOD</p>
+  <h1 style="margin:0 0 12px;font-size:clamp(26px,4.6vw,36px);letter-spacing:-.03em;line-height:1.25">계산 기준과 한계</h1>
+  <p class="lead">2026년 12월 12일 확인한 법령·공시를 기준으로 계산합니다. 숫자를 바꾸면 이 페이지도 함께 고칩니다. 마지막 확인일 2026년 12월 12일.</p>
+
+  <div class="box gold" style="margin-top:18px">
+    <b>한 줄 요약</b> — 가점은 「주택공급에 관한 규칙」 [별표 1]의 세 항목(32+35+17=84점)을 더하고, 대출 한도는 <b>DSR 한도·LTV 한도·총액 상한 중 가장 작은 값</b>입니다. 정책자금은 DSR 대신 LTV·DTI로 심사합니다.
+  </div>
+
+  <!-- ===================== ① 청약 ===================== -->
+  <h2>① 청약 가점 84점</h2>
+  <p>근거: 「주택공급에 관한 규칙」 [별표 1] 가점제 적용기준(개정 2026.11.24., 시행 2026.11.24.) 2. 나. 가점 산정기준.</p>
+
+  <h3>무주택기간 (최대 32점)</h3>
+  <div class="table-wrap card" style="padding:0">
+    <table class="tbl">
+      <thead><tr><th>기간</th><th class="num">점수</th><th>기간</th><th class="num">점수</th></tr></thead>
+      <tbody>
+        <tr><th>1년 미만</th><td class="num">2</td><th>8년 이상 ~ 9년 미만</th><td class="num">18</td></tr>
+        <tr><th>1년 이상 ~ 2년 미만</th><td class="num">4</td><th>9년 이상 ~ 10년 미만</th><td class="num">20</td></tr>
+        <tr><th>2년 이상 ~ 3년 미만</th><td class="num">6</td><th>10년 이상 ~ 11년 미만</th><td class="num">22</td></tr>
+        <tr><th>3년 이상 ~ 4년 미만</th><td class="num">8</td><th>11년 이상 ~ 12년 미만</th><td class="num">24</td></tr>
+        <tr><th>4년 이상 ~ 5년 미만</th><td class="num">10</td><th>12년 이상 ~ 13년 미만</th><td class="num">26</td></tr>
+        <tr><th>5년 이상 ~ 6년 미만</th><td class="num">12</td><th>13년 이상 ~ 14년 미만</th><td class="num">28</td></tr>
+        <tr><th>6년 이상 ~ 7년 미만</th><td class="num">14</td><th>14년 이상 ~ 15년 미만</th><td class="num">30</td></tr>
+        <tr><th>7년 이상 ~ 8년 미만</th><td class="num">16</td><th>15년 이상</th><td class="num">32</td></tr>
+        <tr class="hl"><th>만 30세 미만 미혼 · 유주택</th><td class="num">0</td><th></th><td class="num"></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="steps" style="margin-top:12px">
+    <li><b>기산일</b> — 신청자와 배우자를 기준으로, 신청자가 <b>만 30세가 되는 날</b>부터 계속 무주택인 기간입니다. 만 30세가 되기 전에 혼인했다면 <b>혼인신고일</b>부터 셉니다.</li>
+    <li><b>주택을 보유한 적이 있으면</b> 그 주택을 처분한 뒤 무주택자가 된 날(2회 이상이면 가장 최근)부터 다시 셉니다. 배우자가 결혼 전 매도한 주택은 산정에서 제외합니다.</li>
+    <li><b>계산 단위</b> — 만 나이 방식으로 개월을 세어 12개월마다 한 단계 올립니다. 공고일이 생일 전이면 1개월을 빼는 방식이라, 이 도구도 같은 방식으로 계산합니다.</li>
+    <li><b>대상</b> — 입주자모집공고일 현재 세대원 모두 주택(분양권 포함)을 소유하지 않아야 합니다.</li>
+  </ul>
+
+  <h3>부양가족 수 (최대 35점)</h3>
+  <div class="table-wrap card" style="padding:0">
+    <table class="tbl">
+      <thead><tr><th>부양가족</th><th class="num">0명</th><th class="num">1명</th><th class="num">2명</th><th class="num">3명</th><th class="num">4명</th><th class="num">5명</th><th class="num">6명 이상</th></tr></thead>
+      <tbody><tr><th>점수</th><td class="num">5</td><td class="num">10</td><td class="num">15</td><td class="num">20</td><td class="num">25</td><td class="num">30</td><td class="num">35</td></tr></tbody>
+    </table>
+  </div>
+  <ul class="steps" style="margin-top:12px">
+    <li><b>본인 제외</b> — 공고일 현재 신청자 또는 배우자와 같은 등본에 있는 세대원입니다. 배우자는 등본이 달라도 포함합니다.</li>
+    <li><b>직계존속</b> — 신청자가 세대주이고 공고일 기준 최근 3년 이상 계속 같은 등본에 있어야 합니다. 직계존속과 그 배우자 중 한 명이라도 주택이 있으면 둘 다 부양가족에서 빠집니다.</li>
+    <li><b>자녀</b> — 미혼만 인정합니다. 만 30세 이상 자녀는 최근 1년 이상 같은 등본에 있어야 합니다.</li>
+  </ul>
+
+  <h3>청약통장 가입기간 (최대 17점)</h3>
+  <div class="table-wrap card" style="padding:0">
+    <table class="tbl">
+      <thead><tr><th>본인 가입기간</th><th class="num">점수</th><th>본인 가입기간</th><th class="num">점수</th></tr></thead>
+      <tbody>
+        <tr><th>6개월 미만</th><td class="num">1</td><th>8년 이상 ~ 9년 미만</th><td class="num">10</td></tr>
+        <tr><th>6개월 이상 ~ 1년 미만</th><td class="num">2</td><th>9년 이상 ~ 10년 미만</th><td class="num">11</td></tr>
+        <tr><th>1년 이상 ~ 2년 미만</th><td class="num">3</td><th>10년 이상 ~ 11년 미만</th><td class="num">12</td></tr>
+        <tr><th>2년 이상 ~ 3년 미만</th><td class="num">4</td><th>11년 이상 ~ 12년 미만</th><td class="num">13</td></tr>
+        <tr><th>3년 이상 ~ 4년 미만</th><td class="num">5</td><th>12년 이상 ~ 13년 미만</th><td class="num">14</td></tr>
+        <tr><th>4년 이상 ~ 5년 미만</th><td class="num">6</td><th>13년 이상 ~ 14년 미만</th><td class="num">15</td></tr>
+        <tr><th>5년 이상 ~ 6년 미만</th><td class="num">7</td><th>14년 이상 ~ 15년 미만</th><td class="num">16</td></tr>
+        <tr><th>6년 이상 ~ 7년 미만</th><td class="num">8</td><th>15년 이상</th><td class="num">17</td></tr>
+        <tr><th>7년 이상 ~ 8년 미만</th><td class="num">9</td><th></th><td class="num"></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="steps" style="margin-top:12px">
+    <li><b>배우자 통장</b> — 배우자가 주택청약종합저축에 가입해 있으면 배우자 가입기간의 <b>50%</b>를 같은 표로 계산해 <b>최대 3점</b>까지 더합니다(6개월 미만 1점·6개월~1년 2점·1년 이상 3점). 본인과 합산해 17점을 넘으면 17점입니다.</li>
+    <li><b>미성년 가입기간</b> — 2024년 7월 1일부터 미성년자로 가입한 기간은 최대 5년까지만 인정합니다(2024.1.1. 이후 인정분과 2023.12.31. 이전 인정분 합산). 이 도구는 이 상한을 자동 적용하지 않으므로, 미성년 때 가입했다면 직접 가입기간을 조정해 계산하세요.</li>
+    <li><b>가점제 제외</b> — 공고일 현재 1호 또는 1세대 주택을 소유한 세대, 최근 2년 이내 가점제로 당첨된 세대는 1순위 가점제 대상에서 빠지고 추첨제로 갑니다.</li>
+  </ul>
+
+  <!-- ===================== ② 대출 ===================== -->
+  <h2>② 주담대 한도 — 스트레스 DSR</h2>
+  <p>DSR(총부채원리금상환비율)은 1년 동안 갚는 모든 가계대출의 원리금을 연소득으로 나눈 값입니다. 은행권 40%, 2금융권 50%가 상한이며, 스트레스 DSR은 심사금리에 가상의 금리를 더해 미래 금리 상승 위험을 반영합니다. 실제로 내는 이자는 늘지 않습니다.</p>
+
+  <div class="formula">한도 = MIN( DSR 한도 , LTV 한도 , 총액 상한 , 주택가격 )<br>
+DSR 한도 = 연금현가( (연소득 × DSR − 기존대출 연 원리금) ÷ 12 , (대출금리 + 스트레스금리) ÷ 12 , 만기개월 )<br>
+연금현가(월 상환액 P, 월금리 r, n개월) = P × (1 − (1+r)<sup>−n</sup>) ÷ r</div>
+
+  <h3>스트레스 금리 (2026년 12월, 30년 만기 기준)</h3>
+  <div class="table-wrap card" style="padding:0">
+    <table class="tbl">
+      <thead><tr><th>금리 유형</th><th class="num">수도권·규제지역</th><th class="num">지방 비규제</th></tr></thead>
+      <tbody>
+        <tr class="hl"><th>변동형 (변동주기 5년 미만)</th><td class="num">3.0%p</td><td class="num">0.75%p</td></tr>
+        <tr><th>혼합형 (고정 5~9년)</th><td class="num">2.40%p</td><td class="num">0.45%p</td></tr>
+        <tr><th>혼합형 (고정 9~15년)</th><td class="num">1.80%p</td><td class="num">0.30%p</td></tr>
+        <tr><th>혼합형 (고정 15~21년)</th><td class="num">1.20%p</td><td class="num">0.15%p</td></tr>
+        <tr><th>주기형 (주기 5~9년)</th><td class="num">1.20%p</td><td class="num">0.225%p</td></tr>
+        <tr><th>주기형 (주기 9~15년)</th><td class="num">0.90%p</td><td class="num">0.15%p</td></tr>
+        <tr><th>주기형 (주기 15~21년)</th><td class="num">0.60%p</td><td class="num">0.075%p</td></tr>
+        <tr><th>고정금리 기간·주기가 만기의 70% 이상</th><td class="num">미적용</td><td class="num">미적용</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="steps" style="margin-top:12px">
+    <li><b>수도권</b>은 서울·경기·인천 전체입니다. 규제지역이 아닌 인천도 3.0%p를 적용합니다(2025.10.16.부터 하한 3.0%).</li>
+    <li><b>지방</b>은 스트레스 금리 1.5%에 2단계 적용비율 50%를 곱한 0.75%p입니다. 2026년 12월 10일 금융당국이 2027년 6월 30일까지 2단계를 유지하겠다고 밝혔습니다.</li>
+    <li><b>적용비율</b> — 변동형 100%, 혼합형 5~9년 80%·9~15년 60%·15~21년 40%, 주기형 5~9년 40%·9~15년 30%·15~21년 20%입니다.</li>
+  </ul>
+
+  <h3>LTV·DTI·총액 상한·만기</h3>
+  <div class="table-wrap card" style="padding:0">
+    <table class="tbl">
+      <thead><tr><th>구분</th><th>수도권·규제지역</th><th>수도권 비규제</th><th>지방 비규제</th></tr></thead>
+      <tbody>
+        <tr><th>LTV (주택구입)</th><td>40%</td><td>70%</td><td>70%</td></tr>
+        <tr><th>LTV (생애최초)</th><td>70%</td><td>70%</td><td>80%</td></tr>
+        <tr><th>DTI (아파트 담보)</th><td>40%</td><td>60%</td><td>60%</td></tr>
+        <tr><th>총액 상한 (구입목적)</th><td>15억 이하 6억 · 15~25억 4억 · 25억 초과 2억</td><td>같음</td><td>없음</td></tr>
+        <tr><th>만기</th><td>30년 이내</td><td>30년 이내</td><td>40년까지</td></tr>
+        <tr><th>DSR</th><td colspan="3">은행권 40% · 2금융권 50% (지역 공통)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>예시 — 연소득 6,000만원 · 금리 4.9% · 30년 원리금균등</h3>
+  <div class="table-wrap card" style="padding:0">
+    <table class="tbl">
+      <thead><tr><th>조건</th><th class="num">심사금리</th><th class="num">DSR 한도</th></tr></thead>
+      <tbody>
+        <tr><th>스트레스 없음</th><td class="num">4.9%</td><td class="num">3억 7,684만원</td></tr>
+        <tr><th>지방 · 변동형</th><td class="num">5.65%</td><td class="num">3억 4,647만원</td></tr>
+        <tr><th>수도권 · 주기형(5~9년)</th><td class="num">6.1%</td><td class="num">3억 3,003만원</td></tr>
+        <tr class="hl"><th>수도권 · 변동형</th><td class="num">7.9%</td><td class="num">2억 7,517만원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fineprint">같은 소득에서도 스트레스 금리가 3.0%p 붙으면 한도가 약 27% 줄어듭니다. 이 도구의 계산 결과도 같은 산식으로 2억 7,517만원이 나오는 것을 확인했습니다.</p>
+
+  <!-- ===================== ③ 정책자금 ===================== -->
+  <h2>③ 디딤돌대출 · 보금자리론</h2>
+  <p>정책자금은 스트레스 DSR을 적용하지 않고 LTV·DTI로 심사합니다. 대신 소득·주택가격·면적 요건과 상품별 한도 상한이 있습니다.</p>
+
+  <h3>내집마련 디딤돌대출 (주택도시기금, 2026년 12월)</h3>
+  <div class="table-wrap card" style="padding:0">
+    <table class="tbl">
+      <thead><tr><th>구분</th><th>일반</th><th>생애최초</th><th>신혼가구</th><th>2자녀 이상</th></tr></thead>
+      <tbody>
+        <tr><th>부부합산 소득</th><td>6,000만원 이하</td><td>7,000만원 이하</td><td>8,500만원 이하</td><td>7,000만원 이하</td></tr>
+        <tr><th>주택 평가액</th><td>5억원 이하</td><td>5억원 이하</td><td>6억원 이하</td><td>6억원 이하</td></tr>
+        <tr><th>한도 상한</th><td>2억원</td><td>2.4억원</td><td>3.2억원</td><td>3.2억원</td></tr>
+        <tr><th>LTV</th><td>70%</td><td>80% (수도권·규제지역 70%)</td><td>70%</td><td>70%</td></tr>
+        <tr><th>DTI</th><td colspan="4">60% 이내</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-wrap card" style="padding:0;margin-top:10px">
+    <table class="tbl">
+      <thead><tr><th>부부합산 소득</th><th class="num">10년</th><th class="num">15년</th><th class="num">20년</th><th class="num">30년</th></tr></thead>
+      <tbody>
+        <tr><th>2,000만원 이하</th><td class="num">2.85%</td><td class="num">2.95%</td><td class="num">3.05%</td><td class="num">3.10%</td></tr>
+        <tr><th>2,000만~4,000만원</th><td class="num">3.20%</td><td class="num">3.30%</td><td class="num">3.40%</td><td class="num">3.45%</td></tr>
+        <tr><th>4,000만~7,000만원</th><td class="num">3.55%</td><td class="num">3.65%</td><td class="num">3.75%</td><td class="num">3.80%</td></tr>
+        <tr><th>7,000만~8,500만원</th><td class="num">3.90%</td><td class="num">4.00%</td><td class="num">4.10%</td><td class="num">4.15%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fineprint">지방 소재 주택은 기본금리에서 0.2%p 낮아지고, 우대금리(신혼·생애최초 각 0.2%p, 1자녀 0.3%p·2자녀 0.5%p·다자녀 0.7%p, 한부모 0.5%p 중 유리한 하나)를 적용한 뒤 최종금리가 연 1.5% 미만이면 1.5%가 됩니다. 2025년 6월 27일 이전 매매계약분은 종전 한도(일반 2.5억·생애최초 3억·신혼·2자녀 4억)가 적용됩니다.</p>
+
+  <h3>아낌e 보금자리론 (한국주택금융공사, 2026년 12월)</h3>
+  <div class="table-wrap card" style="padding:0">
+    <table class="tbl">
+      <thead><tr><th>구분</th><th>기준</th></tr></thead>
+      <tbody>
+        <tr><th>부부합산 소득</th><td>7,000만원 이하 (신혼 8,500만 · 1자녀 9,000만 · 2자녀 이상 1억)</td></tr>
+        <tr><th>담보주택</th><td>6억원 이하 (아파트·연립·다세대·단독주택)</td></tr>
+        <tr><th>한도</th><td>3.6억원 (생애최초 4.2억, 다자녀·전세사기피해자 4억)</td></tr>
+        <tr><th>LTV</th><td>아파트 70% (규제지역 −10%p, 생애최초·실수요자는 예외)</td></tr>
+        <tr><th>DTI</th><td>60% (규제지역 −10%p, 같은 예외)</td></tr>
+        <tr><th>만기</th><td>10·15·20·30·40·50년</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-wrap card" style="padding:0;margin-top:10px">
+    <table class="tbl">
+      <thead><tr><th>만기</th><th class="num">10년</th><th class="num">15년</th><th class="num">20년</th><th class="num">30년</th><th class="num">40년</th><th class="num">50년</th></tr></thead>
+      <tbody><tr><th>아낌e 금리</th><td class="num">5.00%</td><td class="num">5.10%</td><td class="num">5.15%</td><td class="num">5.20%</td><td class="num">5.25%</td><td class="num">5.30%</td></tr></tbody>
+    </table>
+  </div>
+  <p class="fineprint">u·t 보금자리론은 0.10%p 높습니다. 규제지역 담보는 0.2%p가 더해지고, 우대금리(신혼 0.3%p, 2자녀 0.5%p·3자녀 이상 0.7%p, 한부모·장애인·다문화 각 0.7%p, 저소득청년 0.1%p)는 최대 1.0%p까지 적용됩니다.</p>
+
+  <h2>이 도구가 반영하지 못한 것</h2>
+  <ul class="steps">
+    <li>은행별 가산금리·우대금리, 신용점수, 기존 대출의 실제 상환 방식에 따른 한도 차이</li>
+    <li>중도금대출·이주비대출·전세대출이 DSR에 미치는 영향(전세대출은 DSR 산정에서 제외되지만 은행 자체 심사에 반영됩니다)</li>
+    <li>취득세·등기비·중개보수·이사비 등 자기자금에 들어가는 부대비용</li>
+    <li>청약 미성년 가입기간 5년 상한(직접 조정 필요), 특별공급·추첨제 물량과 커트라인</li>
+    <li>생애최초·신혼·다자녀 등 특례의 세부 요건(혼인기간, 자녀 나이, 주택 수)과 지자체 조례</li>
+  </ul>
+
+  <h2>출처</h2>
+  <ul class="steps">
+    <li>「주택공급에 관한 규칙」 [별표 1] 가점제 적용기준 (개정 2026.11.24.)</li>
+    <li>금융위원회 스트레스 DSR 3단계 시행방안(2025.5.20.), 10·15 부동산 대책(2025.10.16. 시행)</li>
+    <li>은행연합회 스트레스금리 공시(2026.6.30.), 금융위원회 가계부채 점검회의 발표(2026.12.10.)</li>
+    <li>주택도시기금 내집마련 디딤돌대출 상품 안내(2026.12.), 한국주택금융공사 아낌e 보금자리론 상품 안내(2026.12.)</li>
+    <li>한국부동산원 청약홈 청약가점계산 안내</li>
+  </ul>
+
+  <p style="margin-top:26px"><a class="backlink" href="index.html#calc">← 계산기로 돌아가기</a></p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <p class="footer-note">참고용 시뮬레이션이며 청약·대출·법률 자문이 아닙니다. 실제 결과는 공고문과 금융기관 심사로 확인하세요.</p>
+    <nav class="footer-links" aria-label="바닥글 메뉴"><a href="about.html">소개</a><a href="privacy.html">개인정보</a></nav>
+  </div>
+</footer>
+</body>
+</html>
